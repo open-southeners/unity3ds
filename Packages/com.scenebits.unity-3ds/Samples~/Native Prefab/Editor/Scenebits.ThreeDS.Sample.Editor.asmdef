@@ -1,0 +1,7 @@
+{
+  "name": "Scenebits.ThreeDS.Sample.Editor",
+  "rootNamespace": "Scenebits.ThreeDS.Sample",
+  "references": ["Scenebits.Unity3DS.Editor"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

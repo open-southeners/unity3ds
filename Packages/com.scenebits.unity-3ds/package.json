@@ -1,0 +1,22 @@
+{
+  "name": "com.scenebits.unity-3ds",
+  "version": "0.6.0",
+  "displayName": "Scenebits 3DS",
+  "description": "Experimental Unity Editor tooling for project-owned native 3DS homebrew adapters, builds and isolated Azahar testing. Includes a small unlit prefab example; not a Unity Player port.",
+  "unity": "6000.6",
+  "dependencies": {
+    "com.unity.modules.jsonserialize": "1.0.0",
+    "com.unity.modules.imageconversion": "1.0.0"
+  },
+  "author": {
+    "name": "Scenebits"
+  },
+  "samples": [
+    {
+      "displayName": "Native Prefab Sample",
+      "description": "Small static unlit prefab example with project-owned settings and native runtime.",
+      "path": "Samples~/Native Prefab"
+    }
+  ],
+  "license": "MIT"
+}

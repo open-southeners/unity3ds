@@ -1,0 +1,8 @@
+{
+  "name": "Scenebits.Unity3DS.Editor",
+  "rootNamespace": "Scenebits.Unity3DS",
+  "references": [],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true,
+  "noEngineReferences": false
+}
