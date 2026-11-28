@@ -4,7 +4,7 @@ using System.IO;
 using UnityEditor;
 using UnityEngine;
 
-namespace Scenebits.Unity3DS
+namespace Unity3DS
 {
     [Serializable] sealed class SDKRequest
     {
@@ -32,7 +32,7 @@ namespace Scenebits.Unity3DS
     [InitializeOnLoad]
     public static class SDK
     {
-        static string Key => "Scenebits.Unity3DS.Session." + Application.dataPath;
+        static string Key => "Unity3DS.Session." + Application.dataPath;
         static SDK()
         {
             AssemblyReloadEvents.beforeAssemblyReload += Stop;
@@ -47,7 +47,7 @@ namespace Scenebits.Unity3DS
         {
             if (Application.platform != RuntimePlatform.OSXEditor) throw new NotSupportedException("The initial SDK host is macOS.");
             var root = HostSettings.PackageRoot;
-            var directory = Path.Combine(HostSettings.Project, "Library/Scenebits3DS");
+            var directory = Path.Combine(HostSettings.Project, "Library/Unity3DS");
             Directory.CreateDirectory(directory);
             var path = Path.Combine(directory, "request-" + Guid.NewGuid().ToString("N") + ".json");
             File.WriteAllText(path, JsonUtility.ToJson(new SDKRequest(settings), true));

@@ -1,0 +1,10 @@
+{
+  "name": "Unity3DS.Pipeline",
+  "references": ["Unity3DS.Editor", "Unity.Pipeline.Attributes"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true,
+  "defineConstraints": ["UNITY3DS_HAS_PIPELINE"],
+  "versionDefines": [
+    { "name": "com.unity.pipeline", "expression": "1.0.0", "define": "UNITY3DS_HAS_PIPELINE" }
+  ]
+}

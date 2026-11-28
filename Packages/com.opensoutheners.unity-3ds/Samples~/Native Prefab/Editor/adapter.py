@@ -7,7 +7,7 @@ import shutil
 import sys
 
 ADAPTER_API_VERSION = 1
-ADAPTER_ID = 'com.scenebits.sample.prefab'
+ADAPTER_ID = 'unity3ds.sample.prefab'
 
 
 def options(profile):
@@ -28,7 +28,7 @@ def options(profile):
 
 def validate(project, profile, sdk_root, env):
     options(profile)
-    tools = Path(env['SCENEBITS_3DS_TOOLS'])
+    tools = Path(env['UNITY3DS_TOOLS'])
     if not (tools / 'build-native.py').is_file():
         raise ValueError('Installed SDK is missing Tools~/build-native.py.')
     native = Path(__file__).parent / 'Native'
@@ -45,7 +45,7 @@ def build(project, profile, directory, log, sdk_root, env, run):
     source = hashlib.sha256()
     source.update(profile['adapterConfiguration'].encode())
     source.update(profile['adapterSourceHash'].encode())
-    source.update(env['SCENEBITS_3DS_IMAGE'].encode())
+    source.update(env['UNITY3DS_IMAGE'].encode())
     source.update(profile['configuration'].encode())
     for name, data in sorted(inputs.items()):
         source.update(name.encode())
@@ -65,14 +65,14 @@ def build(project, profile, directory, log, sdk_root, env, run):
     header += 'static constexpr float rotationSpeed = ' + str(float(value['degreesPerSecond'])) + 'f;\n'
     (work / 'content.h').write_text(header)
     (directory / 'export.json').write_text(json.dumps(dict(sourceId=source_id, triangleCount=len(vertices)//18, snapshot=value), indent=2) + '\n')
-    run([sys.executable, Path(env['SCENEBITS_3DS_TOOLS']) / 'build-native.py', '--directory', work,
-         '--configuration', profile['configuration'], '--image', env['SCENEBITS_3DS_IMAGE']], log, env)
+    run([sys.executable, Path(env['UNITY3DS_TOOLS']) / 'build-native.py', '--directory', work,
+         '--configuration', profile['configuration'], '--image', env['UNITY3DS_IMAGE']], log, env)
     binary = directory / 'binary'
     binary.mkdir()
     for suffix in ('.3dsx', '.elf', '.map', '.smdh'):
         shutil.copy2(work / ('sample' + suffix), binary)
     shutil.copy2(directory / 'export.json', binary)
-    manifest = dict(sourceId=source_id, adapterId=ADAPTER_ID, sdkImage=env['SCENEBITS_3DS_IMAGE'],
+    manifest = dict(sourceId=source_id, adapterId=ADAPTER_ID, sdkImage=env['UNITY3DS_IMAGE'],
                     configuration=profile['configuration'], triangleCount=len(vertices)//18,
                     nativeSources={name: hashlib.sha256(data).hexdigest() for name, data in inputs.items()})
     (binary / 'binary-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
@@ -80,5 +80,5 @@ def build(project, profile, directory, log, sdk_root, env, run):
 
 
 def booted(user_data, state, profile):
-    path = user_data / 'sdmc/3ds/scenebits-prefab-sample/session.csv'
+    path = user_data / 'sdmc/3ds/unity3ds-prefab-sample/session.csv'
     return path.is_file() and state['sourceId'] in path.read_text() and '\n' in path.read_text()

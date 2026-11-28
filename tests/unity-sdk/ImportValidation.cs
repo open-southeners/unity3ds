@@ -11,9 +11,9 @@ public static class ImportValidation
     {
         try
         {
-            var package = UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(Scenebits.Unity3DS.SDK).Assembly);
-            if (package.version != "0.6.0" || package.source != UnityEditor.PackageManager.PackageSource.LocalTarball)
-                throw new Exception("Expected installed 0.6.0 local tarball: " + package.source);
+            var package = UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(Unity3DS.SDK).Assembly);
+            if (package.version != "0.7.0" || package.source != UnityEditor.PackageManager.PackageSource.LocalTarball)
+                throw new Exception("Expected installed 0.7.0 local tarball: " + package.source);
             var sampleType = AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("UnityEditor.PackageManager.UI.Sample")).FirstOrDefault(t => t != null);
             if (sampleType == null) throw new Exception("No Package Manager Sample API loaded");
             var find = sampleType.GetMethod("FindByPackage", BindingFlags.Static | BindingFlags.Public);

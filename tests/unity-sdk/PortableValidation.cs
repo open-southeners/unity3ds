@@ -3,8 +3,8 @@ using System.IO;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
-using Scenebits.Unity3DS;
-using Scenebits.ThreeDS.Sample;
+using Unity3DS;
+using Unity3DS.Sample;
 
 public static class PortableValidation
 {
@@ -39,7 +39,7 @@ public static class PortableValidation
             if (!report.scenePreserved) throw new Exception("Sample setup changed the active scene");
             profile = AssetDatabase.LoadAssetAtPath<ThreeDSSettings>("Assets/3DS Sample/New3DS Debug.asset");
             settings = (NativePrefabSettings)profile.gameSettings;
-            report.sampleAdapterResolved = GameAdapters.Resolve(settings).Id == "com.scenebits.sample.prefab";
+            report.sampleAdapterResolved = GameAdapters.Resolve(settings).Id == "unity3ds.sample.prefab";
             if (!report.sampleAdapterResolved) throw new Exception("Sample adapter was not discovered");
             var paths = new[] { "Assets/3DS Sample/Sample.prefab", "Assets/3DS Sample/Sample Color.mat", "Assets/3DS Sample/Prefab Settings.asset", "Assets/3DS Sample/New3DS Debug.asset" };
             var before = paths.Select(File.ReadAllText).ToArray();

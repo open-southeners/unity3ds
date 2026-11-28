@@ -9,7 +9,7 @@ from pathlib import Path
 import tarfile
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / 'Packages/com.scenebits.unity-3ds'
+PACKAGE = ROOT / 'Packages/com.opensoutheners.unity-3ds'
 
 
 def package(source, output):

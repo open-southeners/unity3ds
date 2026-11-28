@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Scenebits.Unity3DS;
+using Unity3DS;
 using UnityEditor;
 using UnityEngine;
 
-namespace Scenebits.ThreeDS.Sample
+namespace Unity3DS.Sample
 {
     public sealed class NativePrefabAdapter : IThreeDSGameAdapter
     {
@@ -17,7 +17,7 @@ namespace Scenebits.ThreeDS.Sample
             public float[] vertices; // triangle-list XYZRGB, native Z negated
         }
         public Type SettingsType => typeof(NativePrefabSettings);
-        public string Id => "com.scenebits.sample.prefab";
+        public string Id => "unity3ds.sample.prefab";
         public string Description => "Independent sample: readable prefab MeshFilters, opaque unlit vertex/material colors, at most 256 triangles. Textures, animation and gameplay scripts are unsupported.";
         public GameAdapterRequest CreateRequest(ScriptableObject settings)
         {
@@ -68,7 +68,7 @@ namespace Scenebits.ThreeDS.Sample
     public static class NativePrefabSetup
     {
         const string Folder = "Assets/3DS Sample";
-        [MenuItem("Tools/Scenebits/3DS/Sample/Create Prefab and Profile")]
+        [MenuItem("Tools/3DS/Sample/Create Prefab and Profile")]
         public static void Create()
         {
             if (!AssetDatabase.IsValidFolder(Folder)) AssetDatabase.CreateFolder("Assets", "3DS Sample");

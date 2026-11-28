@@ -15,19 +15,19 @@ import uuid
 
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
-spec = importlib.util.spec_from_file_location('scenebits_3ds_host', TOOLS / 'host.py')
+spec = importlib.util.spec_from_file_location('unity3ds_host', TOOLS / 'host.py')
 host = importlib.util.module_from_spec(spec)
 exec(compile((TOOLS / 'host.py').read_bytes(), str(TOOLS / 'host.py'), 'exec'), host.__dict__)
 
 def staging(project):
-    path = (project / 'Library/Scenebits3DS').resolve()
+    path = (project / 'Library/Unity3DS').resolve()
     path.relative_to(project.resolve())
     return path
 
 def adapter_environment(profile):
     env = host.environment()
-    env['SCENEBITS_3DS_TOOLS'] = str(TOOLS)
-    env['SCENEBITS_3DS_IMAGE'] = host.IMAGE
+    env['UNITY3DS_TOOLS'] = str(TOOLS)
+    env['UNITY3DS_IMAGE'] = host.IMAGE
     return env
 
 

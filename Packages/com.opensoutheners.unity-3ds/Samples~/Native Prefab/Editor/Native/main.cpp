@@ -48,10 +48,10 @@ int main() {
     std::memcpy(vertices, authored, sizeof(authored));
     GSPGPU_FlushDataCache(vertices, sizeof(authored));
     mkdir("sdmc:/3ds", 0777);
-    mkdir("sdmc:/3ds/scenebits-prefab-sample", 0777);
-    FILE* telemetry = std::fopen("sdmc:/3ds/scenebits-prefab-sample/session.csv", "w");
+    mkdir("sdmc:/3ds/unity3ds-prefab-sample", 0777);
+    FILE* telemetry = std::fopen("sdmc:/3ds/unity3ds-prefab-sample/session.csv", "w");
     if (telemetry) { std::fprintf(telemetry, "source_id,frame,elapsed_ms\n%s,0,0\n", source); std::fflush(telemetry); }
-    std::printf("\x1b[1;1HNative Prefab Sample 0.6.0\n%.16s\nTriangles: %u\nA: pause rotation\nLeft/Right: rotate\nSTART: exit\n", source, unsigned(sizeof(authored) / sizeof(Vertex) / 3));
+    std::printf("\x1b[1;1HNative Prefab Sample 0.7.0\n%.16s\nTriangles: %u\nA: pause rotation\nLeft/Right: rotate\nSTART: exit\n", source, unsigned(sizeof(authored) / sizeof(Vertex) / 3));
     float angle = 0;
     bool paused = false;
     unsigned frame = 0;

@@ -3,7 +3,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
-namespace Scenebits.Unity3DS
+namespace Unity3DS
 {
     // Implement in the game's optional SDK integration assembly. Settings may live
     // in an independent Editor assembly so they remain editable without the SDK.

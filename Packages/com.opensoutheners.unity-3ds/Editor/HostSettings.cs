@@ -4,15 +4,15 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
-namespace Scenebits.Unity3DS
+namespace Unity3DS
 {
     // Machine-local preferences are separate from versioned project profiles.
     public static class HostSettings
     {
-        static string Key(string name) => "Scenebits.Unity3DS." + Application.dataPath + "." + name;
+        static string Key(string name) => "Unity3DS." + Application.dataPath + "." + name;
         public static string Project => Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
         public static string PackageRoot => UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(HostSettings).Assembly)?.resolvedPath
-            ?? throw new InvalidOperationException("Install Scenebits 3DS through Package Manager.");
+            ?? throw new InvalidOperationException("Install 3DS Homebrew SDK through Package Manager.");
         public static string SDKScript => Path.Combine(PackageRoot, "Tools~/sdk.py");
         public static string Python
         {

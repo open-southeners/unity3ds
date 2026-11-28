@@ -10,7 +10,7 @@ import unittest
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location('sdk', ROOT / 'Packages/com.scenebits.unity-3ds/Tools~/sdk.py')
+spec = importlib.util.spec_from_file_location('sdk', ROOT / 'Packages/com.opensoutheners.unity-3ds/Tools~/sdk.py')
 sdk = importlib.util.module_from_spec(spec)
 exec(compile(Path(spec.origin).read_bytes(), spec.origin, 'exec'), sdk.__dict__)
 
@@ -148,7 +148,7 @@ def build(project, profile, directory, log, sdk_root, env, run):
                 data = self.directory / 'emulator/data/azahar-emu'
                 (data / 'log').mkdir()
                 (data / 'log/azahar_log.txt').write_text('core.cpp:Load')
-                telemetry = data / 'sdmc/3ds/scenebits-prefab-sample'
+                telemetry = data / 'sdmc/3ds/unity3ds-prefab-sample'
                 telemetry.mkdir(parents=True)
                 (telemetry / 'us1-test.csv').write_text('native telemetry\n')
             if args[0] == 'screencapture':

@@ -1,6 +1,6 @@
 # Native Prefab Sample
 
-Import this sample from Package Manager, then choose **Tools > Scenebits > 3DS >
+Import this sample from Package Manager, then choose **Tools > 3DS >
 Sample > Create Prefab and Profile**. Select the new profile under
 `Assets/3DS Sample`. Use its Validate / Build / Build And Run buttons.
 
@@ -8,7 +8,7 @@ Open `Sample.prefab` normally to edit its transforms or the color material.
 The profile references project-owned `Prefab Settings.asset`; rotation speed
 is editable in its Inspector. Build freezes current prefab mesh positions and
 colors, stages a native build and retains ROM/ELF/map/provenance under
-`Builds/3DS/<run>`. Jobs/logs/emulator data are under `Library/Scenebits3DS`.
+`Builds/3DS/<run>`. Jobs/logs/emulator data are under `Library/Unity3DS`.
 Generated files never go into this sample folder or the installed package.
 Running setup again preserves existing assets and connections.
 

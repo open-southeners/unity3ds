@@ -20,6 +20,6 @@ main.o: main.cpp content.h vshader_shbin.h
 sample.elf: main.o vshader.shbin.o
 	$(CXX) $(LDFLAGS) $^ -L$(CTRULIB)/lib -lcitro3d -lctru -lm -o $@
 sample.smdh: Makefile
-	smdhtool --create "Native Prefab Sample" "Unity prefab to native 3DS" "Scenebits" $(CTRULIB)/default_icon.png $@
+	smdhtool --create "Native Prefab Sample" "Unity prefab to native 3DS" "Open Southeners" $(CTRULIB)/default_icon.png $@
 sample.3dsx: sample.elf sample.smdh romfs/source-id.txt
 	3dsxtool $< $@ --smdh=sample.smdh --romfs=romfs

@@ -1,6 +1,6 @@
 # Project-owned game adapters (experimental API 1)
 
-SDK 0.6.0 profiles reference a project-owned `ScriptableObject` through
+SDK 0.7.0 profiles reference a project-owned `ScriptableObject` through
 `ThreeDSSettings.gameSettings`. Keep the settings class independent of the SDK
 when it should remain editable without an installed SDK. Put SDK integration
 in an optional Editor assembly with a package version define/constraint.
@@ -58,14 +58,14 @@ image and exact artifact hashes; retain its ELF and map. The broker uses this
 manifest's source identity for session status. Generate only within the job's
 output directory, preserving authored project/package contents and user data.
 
-SDK 0.6.0 sets `SCENEBITS_3DS_TOOLS` to the installed package's `Tools~` folder
-and `SCENEBITS_3DS_IMAGE` to the pinned SDK image in the adapter environment.
+SDK 0.7.0 sets `UNITY3DS_TOOLS` to the installed package's `Tools~` folder
+and `UNITY3DS_IMAGE` to the pinned SDK image in the adapter environment.
 Use `build-native.py --directory <generated-staging> --configuration Debug|Release`
 for a staged Makefile. It mounts only staging into Apple Container; no SDK
 repository, host compiler, Bun or Unity CLI is required by shared orchestration.
 Adapters declare any extra tools in their own `validate` function.
 
-The broker stages jobs in `Library/Scenebits3DS/jobs/<run>` and atomically retains
+The broker stages jobs in `Library/Unity3DS/jobs/<run>` and atomically retains
 the binary directory under `Builds/3DS/<run>`, including ROM, same-stem ELF/map,
 frozen request, validation and package-source provenance. It verifies any
 adapter-declared artifact hashes and records actual hashes for the full bundle.
@@ -82,7 +82,7 @@ The broker, native runner and small example ship in the UPM archive. Import
 **Native Prefab Sample** through Package Manager for project-owned settings,
 conversion and a tiny native renderer. No external game checkout or compatibility
 bridge is supported. Keep custom native sources under the consumer project and
-use `SCENEBITS_3DS_TOOLS` for shared SDK helpers; `sdk_root` is always the installed
+use `UNITY3DS_TOOLS` for shared SDK helpers; `sdk_root` is always the installed
 package root. Requests containing external backend routing fail validation.
 
 The compiler image and installed Azahar are explicit external tools, not bundled

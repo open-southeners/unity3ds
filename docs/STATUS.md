@@ -1,6 +1,6 @@
 # Current support
 
-Version 0.6.0 is the standalone source/package boundary. It contains generic
+Version 0.7.0 is the standalone source/package boundary. It contains generic
 Editor settings, project-adapter discovery, native orchestration, isolated
 Azahar sessions and one unlit static-prefab example. Legacy external backend
 routing and compatibility menus are absent. Consumers own their native runtime
@@ -21,7 +21,7 @@ The cause remains unconfirmed. Original-model compatibility and all hardware
 performance remain unverified. New-model speedup calls retain original-model
 fallbacks, but that is source evidence only.
 
-Validation on 2026-11-28: 17 host checks passed; the 0.6.0 UPM tarball installed
+Validation on 2026-11-28: 17 host checks passed; the 0.7.0 UPM tarball installed
 and imported its sample in a fresh Unity 6000.6.9f1 project. Prefab/settings edits,
 Undo/Redo and persistence passed with active scene/target preserved. Clean Debug
 and Release ARM builds used the pinned SDK image above. The owned Azahar session

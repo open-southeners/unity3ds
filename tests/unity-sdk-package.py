@@ -11,7 +11,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / 'Packages/com.scenebits.unity-3ds'
+PACKAGE = ROOT / 'Packages/com.opensoutheners.unity-3ds'
 
 
 def load(path):
@@ -49,7 +49,7 @@ class Package(unittest.TestCase):
         self.assertFalse((installed / 'build').exists())
 
     def artifacts(self):
-        job = self.root / 'Library/Scenebits3DS/jobs/run-id'
+        job = self.root / 'Library/Unity3DS/jobs/run-id'
         binary = job / 'binary'
         binary.mkdir(parents=True)
         for suffix in ('.elf', '.map', '.3dsx'):

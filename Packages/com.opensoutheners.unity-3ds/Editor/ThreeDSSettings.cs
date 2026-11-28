@@ -2,9 +2,9 @@ using UnityEditor;
 using UnityEditor.Build.Profile;
 using UnityEngine;
 
-namespace Scenebits.Unity3DS
+namespace Unity3DS
 {
-    [CreateAssetMenu(menuName = "Scenebits/3DS Build Profile", fileName = "New3DS Debug")]
+    [CreateAssetMenu(menuName = "3DS/Build Profile", fileName = "New3DS Debug")]
     public sealed class ThreeDSSettings : ScriptableObject
     {
         [HideInInspector] public int schemaVersion = 2;
@@ -13,14 +13,14 @@ namespace Scenebits.Unity3DS
         public string format = "3dsx";
         public string configuration = "Debug";
         [BuildProfileSettingsProvider(typeof(ThreeDSSettings))]
-        static BuildProfileSettingsProvider Provider() => new BuildProfileSettingsProvider("Scenebits 3DS SDK")
+        static BuildProfileSettingsProvider Provider() => new BuildProfileSettingsProvider("3DS Homebrew SDK")
         {
             tooltip = "Build a native homebrew slice with the SDK controls. The Unity profile's host platform is separate.",
             canAddSetting = profile => true,
             hasCustomEditor = true
         };
 
-        [MenuItem("Tools/Scenebits/3DS/Create Debug and Release Profiles")]
+        [MenuItem("Tools/3DS/Create Debug and Release Profiles")]
         public static void CreateProfiles()
         {
             if (!AssetDatabase.IsValidFolder("Assets/3DS")) AssetDatabase.CreateFolder("Assets", "3DS");

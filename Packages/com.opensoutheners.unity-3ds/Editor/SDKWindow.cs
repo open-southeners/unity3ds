@@ -2,14 +2,14 @@ using System;
 using UnityEditor;
 using UnityEngine;
 
-namespace Scenebits.Unity3DS
+namespace Unity3DS
 {
     public sealed class SDKWindow : EditorWindow
     {
         [SerializeField] ThreeDSSettings settings;
         Editor settingsEditor;
         Vector2 scroll;
-        [MenuItem("Tools/Scenebits/3DS/Build Profiles")]
+        [MenuItem("Tools/3DS/Build Profiles")]
         public static void Open() => GetWindow<SDKWindow>("3DS Build Profiles").Show();
         void OnEnable()
         {

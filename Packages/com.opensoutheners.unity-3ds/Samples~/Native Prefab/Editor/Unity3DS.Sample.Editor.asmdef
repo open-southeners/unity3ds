@@ -1,0 +1,7 @@
+{
+  "name": "Unity3DS.Sample.Editor",
+  "rootNamespace": "Unity3DS.Sample",
+  "references": ["Unity3DS.Editor"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

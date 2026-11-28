@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0
+
+- Open Southeners package identity and MIT copyright attribution.
+- Company-neutral 3DS Editor menus, settings and Unity3DS code/tool identifiers.
+- Package ID is now com.opensoutheners.unity-3ds; remove an older prototype
+  package before installing this prerelease identity and import its sample again.
+
 ## 0.6.0
 
 - Standalone MIT-licensed repository and package, generic source/example only.

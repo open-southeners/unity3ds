@@ -1,8 +1,8 @@
 using UnityEngine;
 
-namespace Scenebits.ThreeDS.Sample
+namespace Unity3DS.Sample
 {
-    [CreateAssetMenu(menuName = "Scenebits/3DS Sample/Prefab Settings")]
+    [CreateAssetMenu(menuName = "3DS/Sample/Prefab Settings")]
     public sealed class NativePrefabSettings : ScriptableObject
     {
         [Tooltip("Authored prefab containing readable triangle meshes. Basic unlit vertex/material color only.")]

@@ -16,7 +16,7 @@ generic, avoid machine-specific paths and include no linked tools, firmware or
 generated ROMs in the UPM archive. Preserve stable `.meta` GUIDs when updating.
 
 After separately authorized GitHub publication, use a version tag matching the
-package version (for example `v0.6.0`) for Git dependencies. A GitHub source archive
+package version (for example `v0.7.0`) for Git dependencies. A GitHub source archive
 is not the UPM tarball: attach the generated package tarball and manifest as
 separate release artifacts if that publication is authorized. The repository
 has no automatic release workflow, credentials, remote or assumed GitHub owner.

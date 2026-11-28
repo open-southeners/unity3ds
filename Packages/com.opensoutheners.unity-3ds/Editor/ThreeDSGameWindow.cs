@@ -3,14 +3,14 @@ using System.IO;
 using UnityEditor;
 using UnityEngine;
 
-namespace Scenebits.Unity3DS
+namespace Unity3DS
 {
     public sealed class ThreeDSGameWindow : EditorWindow
     {
         Texture2D frame;
         DateTime modified;
         string error = "";
-        [MenuItem("Window/Scenebits/3DS Game")]
+        [MenuItem("Window/3DS/Emulator Preview")]
         public static void Open() => GetWindow<ThreeDSGameWindow>("3DS Game").Show();
         void OnEnable() => EditorApplication.update += Refresh;
         void OnDisable()
@@ -58,7 +58,7 @@ namespace Scenebits.Unity3DS
             if (!string.IsNullOrEmpty(job.error) || error != "") EditorGUILayout.HelpBox(job.error + error, MessageType.Error);
             var rect = GUILayoutUtility.GetRect(1, 10000, 1, 10000);
             if (frame && job.captureEnabled && job.Busy) GUI.DrawTexture(rect, frame, ScaleMode.ScaleToFit);
-            else GUI.Label(rect, "Choose a profile in Tools > Scenebits > 3DS > Build Profiles, then Build And Run.");
+            else GUI.Label(rect, "Choose a profile in Tools > 3DS > Build Profiles, then Build And Run.");
         }
     }
 }
