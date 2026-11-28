@@ -29,7 +29,9 @@ booted with matching SD telemetry and exercised pause/resume/stop. Both ROMs
 survived separate 45-second emulator smokes without a reported guest fault;
 window screenshots were inspected. Physical hardware was not tested.
 
-Host-only GitHub CI is configured but has not run remotely. The optional Unity
+Host-only GitHub CI passed on Ubuntu with Python 3.12, including all 17 policy/
+packaging checks and UPM archive generation. This does not establish Unity, ARM
+or hardware support on Linux. See the repository Actions runs. The optional Unity
 Pipeline command assembly is prepared; this clean project did not install that
 optional dependency. Package Manager/profile build controls were the tested path.
 Raw logs/builds remain local and ignored; reproduce with the isolated harness
