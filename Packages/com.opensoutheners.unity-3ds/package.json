@@ -18,5 +18,14 @@
       "path": "Samples~/Native Prefab"
     }
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/open-southeners/unity3ds.git",
+    "directory": "Packages/com.opensoutheners.unity-3ds"
+  },
+  "homepage": "https://github.com/open-southeners/unity3ds",
+  "bugs": {
+    "url": "https://github.com/open-southeners/unity3ds/issues"
+  }
 }

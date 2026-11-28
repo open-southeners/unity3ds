@@ -26,14 +26,14 @@ make package
 In Unity, use **Window > Package Manager > + > Install package from tarball**
 and select `build/upm/com.opensoutheners.unity-3ds-0.7.0.tgz`. Alternatively install
 `Packages/com.opensoutheners.unity-3ds/package.json` from disk for local development.
-After this repository is published, Unity supports a Git URL with the package
-subdirectory; replace OWNER and use a real published tag:
+In Package Manager, choose **Install package from Git URL** and use this
+version-pinned package URL:
 
 ```text
-https://github.com/OWNER/Unity3DS.git?path=/Packages/com.opensoutheners.unity-3ds#v0.7.0
+https://github.com/open-southeners/unity3ds.git?path=/Packages/com.opensoutheners.unity-3ds#v0.7.0
 ```
 
-That URL is an installation template, not an existing release. See Unity's
+See Unity's
 [Git dependency syntax](https://docs.unity.com/en-us/engine/6000.0/manual/packages-list/upm-git).
 
 Import **Native Prefab Sample** from the package's Samples section. Choose
